@@ -15,7 +15,7 @@
 var DESTINO = 'brunablauth10@gmail.com';
 var REMETENTE = 'Site Bruna Blauth <onboarding@resend.dev>';
 
-var TREINAMENTOS = { 'individual': 'Individual', 'em-grupo': 'Em grupo' };
+var ORCAMENTO = { 'sim': 'Sim', 'nao': 'Não' };
 
 var LETRAS = /^[A-Za-zÀ-ÖØ-öø-ÿ ]+$/;
 var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
@@ -39,7 +39,7 @@ function validar(corpo) {
     email: texto(corpo.email, 160),
     area: texto(corpo.area, 200),
     objetivo: texto(corpo.objetivo, 1000),
-    treinamento: TREINAMENTOS[corpo.treinamento] || '',
+    orcamento: ORCAMENTO[corpo.orcamento] || '',
     /* UTMs dos campos ocultos: opcionais, vêm vazias no acesso direto */
     utm_source: texto(corpo.utm_source, 200),
     utm_medium: texto(corpo.utm_medium, 200),
@@ -53,7 +53,7 @@ function validar(corpo) {
   if (!dados.nome || !LETRAS.test(dados.nome) || dados.nome.replace(/ /g, '').length < 2) return null;
   if (!/^[1-9]{2}\d{8,9}$/.test(digitos) || (digitos.length === 11 && digitos.charAt(2) !== '9')) return null;
   if (!EMAIL.test(dados.email)) return null;
-  if (!dados.area || !dados.objetivo || !dados.treinamento) return null;
+  if (!dados.area || !dados.objetivo || !dados.orcamento) return null;
 
   return dados;
 }
@@ -95,7 +95,7 @@ module.exports = async function handler(req, res) {
     ['E-mail', dados.email],
     ['Área de atuação', dados.area],
     ['Principal objetivo', dados.objetivo],
-    ['Treinamento', dados.treinamento]
+    ['Tem R$ 2.500 para investir', dados.orcamento]
   ];
 
   /* no e-mail, só as UTMs que vieram preenchidas */
@@ -191,7 +191,7 @@ async function enviarWebhook(dados, linkZap) {
         email: dados.email,
         area: dados.area,
         objetivo: dados.objetivo,
-        treinamento: dados.treinamento,
+        orcamento: dados.orcamento,
         link_whatsapp: linkZap,
         utm_source: dados.utm_source,
         utm_medium: dados.utm_medium,

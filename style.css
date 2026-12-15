@@ -631,7 +631,7 @@ b {
 }
 
 /* =================================================================
-   7. SECTION 4 — OS 4 PILARES
+   7. SECTION 4 — OS 5 CICLOS DA METODOLOGIA
    ================================================================= */
 .s4 {
   position: relative;
@@ -756,12 +756,24 @@ b {
   color: var(--bordo);
 }
 
+.s4__lead {
+  max-width: 760px;
+  margin: 24px auto 0;
+  font-size: 20px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--grey-400);
+}
+
 .pilares {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 21px;
-  margin-top: 63.43px;
+  /* largura de 3 cards (3×320 + 2×21): força 3 por linha e deixa
+     os 2 últimos centralizados, em vez de 4 + 1 sobrando */
+  max-width: 1006px;
+  margin: 63.43px auto 0;
 }
 
 .pilar {
@@ -787,6 +799,11 @@ b {
   line-height: 1;
   text-transform: uppercase;
   color: var(--preto);
+}
+
+/* número do ciclo (Ciclo 01, 02...) em destaque bordô */
+.pilar__num {
+  color: var(--bordo);
 }
 
 .pilar__txt {
@@ -1407,6 +1424,50 @@ b {
 
 .form-pop__select option {
   color: var(--preto);
+}
+
+/* grupo Sim/Não: pergunta em cima, opções com bolinha lado a lado */
+.form-pop__radios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: default;
+}
+
+.form-pop__radios-label {
+  color: var(--preto);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+
+.form-pop__radios-ops {
+  display: flex;
+  gap: 32px;
+}
+
+.form-pop__radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--preto);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  cursor: pointer;
+}
+
+.form-pop__radio input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--bordo);
+  cursor: pointer;
+}
+
+.form-pop__radio input:focus-visible {
+  outline: 2px solid var(--preto);
+  outline-offset: 2px;
 }
 
 .form-pop__botao {
@@ -2187,6 +2248,10 @@ b {
 
   .s4__titulo {
     font-size: 42px;
+  }
+
+  .s4__lead {
+    font-size: 18px;
   }
 
   .pilares {

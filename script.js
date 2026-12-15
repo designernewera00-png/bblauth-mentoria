@@ -449,7 +449,10 @@
 
       var dados = {};
       Array.prototype.forEach.call(form.elements, function (campo) {
-        if (campo.name) dados[campo.name] = campo.value;
+        if (!campo.name) return;
+        /* em grupos de radio/checkbox só conta a opção marcada */
+        if ((campo.type === 'radio' || campo.type === 'checkbox') && !campo.checked) return;
+        dados[campo.name] = campo.value;
       });
 
       botao.disabled = true;
@@ -480,7 +483,7 @@
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: 'lead_enviado',
-            treinamento: dados.treinamento,
+            orcamento: dados.orcamento,
             eventCallback: irParaObrigado,
             eventTimeout: 2000
           });
