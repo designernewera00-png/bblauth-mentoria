@@ -741,7 +741,7 @@
   /* ===============================================================
      7. ANIMAÇÕES DE SCROLL (IntersectionObserver + CSS)
      Os elementos são marcados no HTML com data-anim / data-anim-grupo;
-     o hero (data-anim-hero) entra por @keyframes CSS no carregamento.
+     o hero (data-anim-hero) é renderizado estático, sem animação (LCP).
      Usa IntersectionObserver nativo — sem CDN — pra o conteúdo NUNCA
      ficar preso invisível por falha ou lentidão de biblioteca externa.
      O estado inicial e a transição ficam no CSS (classe .anim + .is-vis).

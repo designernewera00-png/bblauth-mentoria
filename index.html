@@ -24,6 +24,10 @@
   <!-- abre a conexão cedo com a CDN do Lenis (smooth scroll) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
+  <!-- preload da imagem do hero (elemento LCP): pinta cedo em cada viewport -->
+  <link rel="preload" as="image" href="Assets/images/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="Assets/images/img-fundo-bblauth.webp" media="(min-width: 769px)" fetchpriority="high">
+
   <link rel="stylesheet" href="style.css">
 
   <!-- Código de Analytics da Vercel para HTML Puro -->
