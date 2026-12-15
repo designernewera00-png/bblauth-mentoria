@@ -1892,9 +1892,27 @@ b {
      data-anim-hero    -> entra no carregamento, não no scroll
    ================================================================= */
 .anim [data-anim],
-.anim [data-anim-hero] > *,
 .anim [data-anim-grupo] > * {
   opacity: 0;
+}
+
+/* Hero (primeira dobra): a entrada é em CSS puro, não em GSAP, pra não
+   depender do carregamento das CDNs de animação. Assim o texto aparece
+   junto com a página em vez de esperar o JS e surgir depois da imagem.
+   Em prefers-reduced-motion não há regra: o conteúdo fica visível. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-anim-hero] > * {
+    opacity: 0;
+    animation: heroEntra 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+  [data-anim-hero] > *:nth-child(1) { animation-delay: 0.15s; }
+  [data-anim-hero] > *:nth-child(2) { animation-delay: 0.27s; }
+  [data-anim-hero] > *:nth-child(3) { animation-delay: 0.39s; }
+}
+
+@keyframes heroEntra {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* =================================================================

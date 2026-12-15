@@ -760,13 +760,8 @@
     var DURACAO = 0.7;
     var SUAVIZA = 'power2.out';
 
-    /* hero: entra assim que a página carrega */
-    var hero = document.querySelector('[data-anim-hero]');
-    if (hero) {
-      gsap.fromTo(hero.children,
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.8, ease: SUAVIZA, stagger: 0.12, delay: 0.15 });
-    }
+    /* o hero (data-anim-hero) agora entra por animação CSS, no próprio
+       carregamento, sem depender destas CDNs — ver heroEntra no style.css */
 
     /* elementos que entram sozinhos.
        Em "fade" o eixo Y nem é mencionado: bastaria citá-lo pra o GSAP
