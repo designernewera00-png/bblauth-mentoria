@@ -739,60 +739,63 @@
   }
 
   /* ===============================================================
-     7. ANIMAÇÕES DE SCROLL (GSAP + ScrollTrigger)
-     Os elementos são marcados no HTML com data-anim / data-anim-grupo /
-     data-anim-hero. Nada é escondido pelo CSS depois que isto roda: as
-     próprias animações seguram o estado inicial.
+     7. ANIMAÇÕES DE SCROLL (IntersectionObserver + CSS)
+     Os elementos são marcados no HTML com data-anim / data-anim-grupo;
+     o hero (data-anim-hero) entra por @keyframes CSS no carregamento.
+     Usa IntersectionObserver nativo — sem CDN — pra o conteúdo NUNCA
+     ficar preso invisível por falha ou lentidão de biblioteca externa.
+     O estado inicial e a transição ficam no CSS (classe .anim + .is-vis).
      =============================================================== */
   function iniciarAnimacoes() {
     var raiz = document.documentElement;
 
-    /* sem GSAP ou com movimento reduzido: mostra tudo e não anima nada */
-    if (reduzirMovimento || !window.gsap || !window.ScrollTrigger) {
+    /* sem IntersectionObserver ou com movimento reduzido:
+       mostra tudo (remove o .anim) e não anima nada */
+    if (reduzirMovimento || !('IntersectionObserver' in window)) {
       raiz.classList.remove('anim');
       return;
     }
 
-    var gsap = window.gsap;
-    gsap.registerPlugin(window.ScrollTrigger);
+    /* avisa a rede de segurança do <head> que as animações assumiram,
+       pra ela não remover o .anim (o reveal é feito por .is-vis) */
     window.__animAtiva = true;
 
-    var DURACAO = 0.7;
-    var SUAVIZA = 'power2.out';
+    function revelar(el) { el.classList.add('is-vis'); }
+    function revelarGrupo(grupo) {
+      Array.prototype.forEach.call(grupo.children, revelar);
+    }
 
-    /* o hero (data-anim-hero) agora entra por animação CSS, no próprio
-       carregamento, sem depender destas CDNs — ver heroEntra no style.css */
-
-    /* elementos que entram sozinhos.
-       Em "fade" o eixo Y nem é mencionado: bastaria citá-lo pra o GSAP
-       assumir o transform e converter o translateX(-50%) do CSS em pixels
-       fixos, quebrando a centralização ao redimensionar a janela. */
-    gsap.utils.toArray('[data-anim]').forEach(function (el) {
-      var soFade = el.getAttribute('data-anim') === 'fade';
-      var de = { opacity: 0 };
-      var ate = {
-        opacity: 1, duration: DURACAO, ease: SUAVIZA,
-        scrollTrigger: { trigger: el, start: 'top 85%' }
-      };
-      if (!soFade) { de.y = 28; ate.y = 0; }
-      gsap.fromTo(el, de, ate);
+    /* prepara a cascata: cada filho de um grupo ganha um atraso crescente */
+    var grupos = document.querySelectorAll('[data-anim-grupo]');
+    grupos.forEach(function (grupo) {
+      Array.prototype.forEach.call(grupo.children, function (filho, i) {
+        filho.style.transitionDelay = (i * 0.1).toFixed(2) + 's';
+      });
     });
 
-    /* grupos: os filhos entram em cascata */
-    gsap.utils.toArray('[data-anim-grupo]').forEach(function (grupo) {
-      gsap.fromTo(grupo.children,
-        { opacity: 0, y: 32 },
-        {
-          opacity: 1, y: 0, duration: DURACAO, ease: SUAVIZA, stagger: 0.1,
-          scrollTrigger: { trigger: grupo, start: 'top 80%' }
-        });
-    });
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        /* no grupo, revela todos os filhos juntos (em cascata); isso evita
+           que cards deslocados na horizontal, como os do carrossel, fiquem
+           presos invisíveis */
+        if (e.target.hasAttribute('data-anim-grupo')) {
+          revelarGrupo(e.target);
+        } else {
+          revelar(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
 
-    /* as animações já fixaram o estado inicial: o CSS pode soltar */
-    raiz.classList.remove('anim');
+    document.querySelectorAll('[data-anim]').forEach(function (el) { io.observe(el); });
+    grupos.forEach(function (grupo) { io.observe(grupo); });
 
-    /* as imagens mudam a altura da página; recalcula os gatilhos */
-    window.addEventListener('load', function () { window.ScrollTrigger.refresh(); });
+    /* rede de segurança: se algo não for revelado a tempo, mostra tudo em 3s */
+    setTimeout(function () {
+      document.querySelectorAll('[data-anim]').forEach(revelar);
+      grupos.forEach(revelarGrupo);
+    }, 3000);
   }
 
   /* ===============================================================

@@ -1882,18 +1882,41 @@ b {
 
 /* =================================================================
    13. ANIMAÇÕES DE SCROLL
-   Esconde os elementos animados ANTES do GSAP assumir, pra não haver
-   "pisca". A classe .anim é posta por um script no <head> e removida
-   assim que o GSAP toma conta — ou por segurança, se ele não carregar.
+   Esconde os elementos animados até o IntersectionObserver (script.js)
+   revelá-los com a classe .is-vis. A classe .anim é posta por um script
+   no <head> e, por segurança, removida se o JS não assumir — assim o
+   conteúdo nunca fica preso invisível.
    Marcação no HTML:
      data-anim         -> entra sozinho (fade + subida)
      data-anim="fade"  -> só opacidade (elementos que já usam transform)
      data-anim-grupo   -> os filhos entram em cascata
      data-anim-hero    -> entra no carregamento, não no scroll
    ================================================================= */
+
+/* estado inicial: escondido enquanto o JS de animação está ativo */
 .anim [data-anim],
 .anim [data-anim-grupo] > * {
   opacity: 0;
+  transform: translateY(28px);
+}
+
+/* "fade" puro: sem deslocamento (elementos que já usam transform próprio,
+   ex.: centralização por translateX) */
+.anim [data-anim="fade"] {
+  transform: none;
+}
+
+/* transição suave do reveal */
+[data-anim],
+[data-anim-grupo] > * {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* revelado pelo IntersectionObserver */
+.anim [data-anim].is-vis,
+.anim [data-anim-grupo] > *.is-vis {
+  opacity: 1;
+  transform: none;
 }
 
 /* Hero (primeira dobra): a entrada é em CSS puro, não em GSAP, pra não
