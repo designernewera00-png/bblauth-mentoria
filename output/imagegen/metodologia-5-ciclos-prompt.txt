@@ -1,0 +1,26 @@
+Ferramenta: Magnific
+Modelo: Google Nano Banana 3
+Resolução solicitada: 2K
+Proporção: 4:3
+Destino: imagem do cartão de acesso aos 5 ciclos da Metodologia Abdômen Lucrativo
+Imagem gerada: https://www.magnific.com/app/creation/lJF0qyBgv9
+Créditos utilizados: 65
+Saída WebP 2K: Assets/images/pratica-metodologia-2k.webp (2048 x 1536, 144986 bytes)
+Versão responsiva: Assets/images/pratica-metodologia-960.webp (960 x 720, 41452 bytes)
+Versão responsiva: Assets/images/pratica-metodologia-640.webp (640 x 480, 22622 bytes)
+Otimização: WebP com compressão com perda, qualidade 84 na imagem 2K e 82 nas versões menores; metadados removidos.
+
+PROMPT
+
+Use case: photorealistic-natural / product-mockup.
+Asset type: image for the right-hand side of a premium website bento card for a Brazilian clinical and business mentorship called Metodologia Abdômen Lucrativo.
+Create a sophisticated, photorealistic editorial still life representing complete access to five cycles of learning, clinical expertise and business development, with lessons available to study at one's own pace.
+
+Scene: a refined private physiotherapy study desk in a dark, warm contemporary office. Main subject: a high-end slim tablet in landscape orientation, on a discreet stand, viewed at a gentle three-quarter angle. Its elegant learning dashboard contains EXACTLY FIVE distinct course module cards, clearly numbered 01, 02, 03, 04, 05. The module cards use burgundy, charcoal and warm ivory, each with a simple understated line symbol: a clinical assessment, a structured service, a portfolio, communication, and growth. A subtle progress line connects the five modules. The tablet screen should look believable, restrained and beautifully designed, not busy. Only the five numbers are legible text; no titles, brand marks, invented small text or promotional copy.
+Supporting objects: one closed burgundy linen planner with an elegant silver pen beside it, and a small matte ivory educational anatomical torso showing the abdominal muscle region, placed behind the tablet on the right. Anatomical model is a clean professional teaching aid, tasteful, no gore. No people, no hands, no faces. These objects should feel like one coherent premium study environment, not a collage.
+
+Composition: landscape 4:3. Main tablet and all five modules comfortably contained within the middle-right 70% of the image, with generous safe margins at the top, bottom and right. The left 20–25% is dark and visually quiet, fading seamlessly to near-black #0D0C0C, to blend into the website's existing left-side text area. Eye-level desk view with slight elevation, natural perspective, no exaggerated wide angle. Keep the main objects clearly readable at a small website-card size.
+Palette: deep burgundy #A41034 and #3E0614, near-black #0D0C0C, warm off-white #F3EEEA, with subtle brushed-silver details. No blue or green lighting, no gold luxury cliches.
+Lighting: soft diffused window light from upper right, subtle burgundy ambient reflections, realistic glass reflections that do not hide the tablet display, fine tactile textures, natural shadows, restrained cinematic depth. Tablet and planner sharply detailed, anatomical teaching model softly but recognizably focused.
+Finish: polished high-end editorial product photography, realistic materials, clean and calm composition, high resolution.
+Avoid: any overlaid headline, watermark, logo, UI buttons outside the tablet, website screenshot, stock-photo smile, money, coins, currency symbols, extra screens, duplicated objects, more or fewer than five module cards.

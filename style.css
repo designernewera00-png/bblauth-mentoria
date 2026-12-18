@@ -54,24 +54,9 @@ html {
   display: none !important;
 }
 
-/* Sem Lenis (JS bloqueado) o navegador ainda faz o scroll suave nativo */
-html:not(.lenis) {
+/* Âncoras suaves; a roda do mouse e o toque respondem de forma nativa. */
+html {
   scroll-behavior: smooth;
-}
-
-/* Classes exigidas pelo Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
 }
 
 body {
@@ -394,7 +379,7 @@ b {
 .carousel__track {
   display: flex;
   gap: 10px;
-  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
 }
 
@@ -887,47 +872,75 @@ b {
   line-height: 1.2;
 }
 
-/* --- grade de entregas --- */
+/* --- bento de entregas: seis benefícios, dentro do grid de 1280px --- */
 .entregas {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 709px 631px;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "metodo metodo diagnostico"
+    "gravacoes dossie ia"
+    "aulas aulas ia";
+  grid-template-rows: minmax(360px, auto) minmax(390px, auto) minmax(320px, auto);
+  gap: 16px;
+  width: 100%;
+  max-width: 1280px;
   margin-top: 60px;
+  margin-inline: auto;
 }
 
 .entrega {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  border-radius: 6px;
+  min-width: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 18px;
+  background: #0d0c0c;
   overflow: hidden;
 }
 
 .entrega__media {
-  height: 333px;
+  position: relative;
+  min-height: 0;
+  height: 170px;
   flex-shrink: 0;
-  background: var(--branco);
+  overflow: hidden;
 }
 
 .entrega__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .entrega__body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
   flex: 1;
-  gap: 30px;
-  padding: 40px;
-  background: var(--preto);
+  gap: 16px;
+  padding: 28px;
+}
+
+.entrega__icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  margin-bottom: 4px;
 }
 
 .entrega__titulo {
-  font-size: 32px;
-  line-height: 1;
+  font-size: 28px;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   text-transform: uppercase;
   color: var(--branco);
 }
@@ -936,13 +949,125 @@ b {
   display: flex;
   flex-direction: column;
   gap: 1.3em;
-  font-size: 20px;
-  line-height: 1.3;
-  color: var(--grey-600);
+  font-size: 18px;
+  line-height: 1.45;
+  color: #bdb7b9;
 }
 
 .entrega__txt strong {
   color: var(--branco);
+}
+
+.entrega--metodo {
+  grid-area: metodo;
+}
+
+.entrega--metodo .entrega__media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 56%;
+  height: 100%;
+}
+
+.entrega--metodo .entrega__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0d0c0c 0%, rgb(13 12 12 / 65%) 24%, transparent 68%);
+}
+
+.entrega--metodo .entrega__body {
+  width: 58%;
+  padding: 36px;
+}
+
+.entrega--metodo .entrega__titulo {
+  font-size: 34px;
+}
+
+.entrega--diagnostico {
+  grid-area: diagnostico;
+  border-color: transparent;
+  background: #f3eeea;
+}
+
+.entrega--diagnostico .entrega__titulo,
+.entrega--diagnostico .entrega__txt strong {
+  color: var(--bordo-escuro);
+}
+
+.entrega--diagnostico .entrega__txt {
+  color: #5e4b52;
+}
+
+.entrega--gravacoes {
+  grid-area: gravacoes;
+}
+
+.entrega--gravacoes .entrega__media img {
+  object-position: center 42%;
+}
+
+.entrega--gravacoes .entrega__titulo {
+  font-size: 26px;
+}
+
+.entrega--dossie {
+  grid-area: dossie;
+  background: linear-gradient(145deg, #540e26, #260b15);
+}
+
+.entrega--dossie .entrega__txt {
+  color: #d8c6cc;
+}
+
+.entrega--ia {
+  grid-area: ia;
+}
+
+.entrega--ia .entrega__media {
+  flex: 1;
+  min-height: 280px;
+}
+
+.entrega--ia .entrega__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #0d0c0c, transparent 36%);
+}
+
+.entrega--ia .entrega__body {
+  flex: none;
+  padding-top: 12px;
+  padding-bottom: 36px;
+}
+
+.entrega--ia .entrega__titulo {
+  font-size: 40px;
+}
+
+.entrega--aulas {
+  grid-area: aulas;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 260px;
+}
+
+.entrega--aulas .entrega__body {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 32px;
+}
+
+.entrega--aulas .entrega__media {
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+}
+
+.entrega--aulas .entrega__media img {
+  object-position: 60% center;
 }
 
 /* --- bônus --- */
@@ -1719,7 +1844,7 @@ b {
   display: grid;
   grid-template-rows: 0fr;
   overflow: hidden;
-  transition: grid-template-rows 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: grid-template-rows 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .faq__item.is-aberto .faq__resposta {
@@ -1733,7 +1858,7 @@ b {
   line-height: 1.3;
   color: var(--grey-200);
   opacity: 0;
-  transition: opacity 0.3s ease 0.05s;
+  transition: opacity 0.18s ease;
 }
 
 .faq__item.is-aberto .faq__resposta > p {
@@ -1882,14 +2007,12 @@ b {
 
 /* =================================================================
    13. ANIMAÇÕES DE SCROLL
-   Esconde os elementos animados até o IntersectionObserver (script.js)
-   revelá-los com a classe .is-vis. A classe .anim é posta por um script
-   no <head> e, por segurança, removida se o JS não assumir — assim o
-   conteúdo nunca fica preso invisível.
+   Conteúdo visível por padrão. O script ativa .anim somente depois de
+   preparar o observador; sem JavaScript, nenhuma seção fica escondida.
    Marcação no HTML:
      data-anim         -> entra sozinho (fade + subida)
      data-anim="fade"  -> só opacidade (elementos que já usam transform)
-     data-anim-grupo   -> os filhos entram em cascata
+     data-anim-grupo   -> os filhos entram ao se aproximarem da tela
      data-anim-hero    -> entra no carregamento, não no scroll
    ================================================================= */
 
@@ -1897,7 +2020,7 @@ b {
 .anim [data-anim],
 .anim [data-anim-grupo] > * {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(12px);
 }
 
 /* "fade" puro: sem deslocamento (elementos que já usam transform próprio,
@@ -1909,7 +2032,7 @@ b {
 /* transição suave do reveal */
 [data-anim],
 [data-anim-grupo] > * {
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.24s ease-out, transform 0.24s ease-out;
 }
 
 /* revelado pelo IntersectionObserver */
@@ -1958,11 +2081,28 @@ b {
   }
 
   .entregas {
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "metodo metodo"
+      "diagnostico gravacoes"
+      "dossie ia"
+      "aulas aulas";
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
   }
 
-  .entrega__body {
-    min-height: 300px;
+  .entrega--metodo {
+    min-height: 360px;
+  }
+
+  .entrega--ia .entrega__media {
+    flex: none;
+    height: 240px;
+    min-height: 0;
+  }
+
+  .entrega--ia .entrega__body {
+    flex: 1;
   }
 }
 
@@ -2025,15 +2165,6 @@ b {
     margin-top: 110px;
   }
 
-  .entregas {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .entrega--invertida {
-    flex-direction: column-reverse;
-  }
-
   .s6 {
     padding-top: 150px;
   }
@@ -2077,7 +2208,7 @@ b {
    ≤ 768px — MOBILE
    Valores tirados do frame MOBILE do Figma (402px, grid de 362px
    com 20px de gutter). Só muda estrutura e escala: os efeitos
-   (Lenis, carrossel, drag, acordeão) são os mesmos do desktop.
+   (carrossel, drag, acordeão) são os mesmos do desktop.
    ================================================================= */
 @media (max-width: 768px) {
   :root {
@@ -2333,14 +2464,15 @@ b {
 
   .entregas {
     margin-top: 33px;
-    gap: 10px;
+    gap: 12px;
   }
 
-  .entrega__titulo {
-    font-size: 32px;
+  .entrega__body {
+    padding: 24px;
   }
+
   .entrega__txt {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .s5__bonus-header {
@@ -2486,6 +2618,50 @@ b {
   }
 }
 
+/* ---------- Bento: uma coluna em telas pequenas ---------- */
+@media (max-width: 640px) {
+  .entregas {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .entrega {
+    grid-area: auto;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .entrega--aulas {
+    display: flex;
+  }
+
+  .entrega .entrega__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(180px, 55vw, 280px);
+    min-height: 0;
+    flex: none;
+  }
+
+  .entrega--metodo .entrega__media::after {
+    background: linear-gradient(0deg, #0d0c0c, transparent 40%);
+  }
+
+  .entrega .entrega__body {
+    width: 100%;
+    padding: 26px;
+  }
+
+  .entrega .entrega__titulo {
+    font-size: 28px;
+  }
+
+  .entrega--ia .entrega__titulo {
+    font-size: 36px;
+  }
+}
+
 /* ---------- Pop up do formulário: mobile ---------- */
 @media (max-width: 768px) {
   .form-pop {
@@ -2523,6 +2699,7 @@ b {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

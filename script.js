@@ -7,40 +7,8 @@
   var reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ===============================================================
-     1. SMOOTH SCROLL (Lenis)
-     Se a lib não carregar, o CSS mantém o scroll-behavior nativo.
+     1. ÂNCORAS INTERNAS — rolagem nativa, sem inércia na roda do mouse
      =============================================================== */
-  var lenis = null;
-
-  function iniciarLenis() {
-    if (reduzirMovimento || typeof window.Lenis !== 'function') return;
-
-    lenis = new window.Lenis({
-      duration: 1.05,
-      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.6
-    });
-
-    /* Com GSAP no ar, o ticker dele conduz o Lenis e mantém o ScrollTrigger
-       em dia — dois loops de requestAnimationFrame brigariam entre si.
-       Sem GSAP, o Lenis roda no próprio loop. */
-    if (window.gsap && window.ScrollTrigger) {
-      lenis.on('scroll', window.ScrollTrigger.update);
-      window.gsap.ticker.add(function (tempo) { lenis.raf(tempo * 1000); });
-      window.gsap.ticker.lagSmoothing(0);
-      return;
-    }
-
-    function raf(tempo) {
-      lenis.raf(tempo);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-
-  /* Âncoras internas passam pelo Lenis quando ele existe */
   function iniciarAncoras() {
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       /* CTAs abrem o pop up do formulário em vez de rolar */
@@ -49,11 +17,7 @@
         var alvo = document.querySelector(link.getAttribute('href'));
         if (!alvo) return;
         e.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(alvo, { offset: 0, duration: 1.2 });
-        } else {
-          alvo.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth' });
-        }
+        alvo.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth' });
       });
     });
   }
@@ -282,7 +246,6 @@
       lb.classList.remove('is-saindo');
       lb.showModal();
       document.body.style.overflow = 'hidden';
-      if (lenis) lenis.stop();
     }
 
     function fechar() {
@@ -293,7 +256,6 @@
         lb.classList.remove('is-saindo');
         img.removeAttribute('src');
         document.body.style.overflow = '';
-        if (lenis) lenis.start();
         if (origem) { origem.focus(); origem = null; }
       }, reduzirMovimento ? 0 : 200);
     }
@@ -406,7 +368,6 @@
       pop.showModal();
       pop.scrollTop = 0;
       document.body.style.overflow = 'hidden';
-      if (lenis) lenis.stop();
     }
 
     function fechar() {
@@ -416,7 +377,6 @@
         pop.close();
         pop.classList.remove('is-saindo');
         document.body.style.overflow = '';
-        if (lenis) lenis.start();
         if (origem) { origem.focus(); origem = null; }
       }, reduzirMovimento ? 0 : 200);
     }
@@ -656,7 +616,8 @@
     /* ---------- Todos obrigatórios: asterisco preto no que ficar vazio ----------
        Cada campo ganha um invólucro com o asterisco; a legenda vem do
        placeholder (ou da primeira opção, no dropdown). */
-    Array.prototype.slice.call(form.querySelectorAll('.form-pop__campo')).forEach(function (campo) {
+    /* O grupo de radios compartilha a classe visual, mas não tem .value. */
+    Array.prototype.slice.call(form.querySelectorAll('input.form-pop__campo, select.form-pop__campo, textarea.form-pop__campo')).forEach(function (campo) {
       campo.required = true;
 
       var item = document.createElement('div');
@@ -742,9 +703,8 @@
      7. ANIMAÇÕES DE SCROLL (IntersectionObserver + CSS)
      Os elementos são marcados no HTML com data-anim / data-anim-grupo;
      o hero (data-anim-hero) é renderizado estático, sem animação (LCP).
-     Usa IntersectionObserver nativo — sem CDN — pra o conteúdo NUNCA
-     ficar preso invisível por falha ou lentidão de biblioteca externa.
-     O estado inicial e a transição ficam no CSS (classe .anim + .is-vis).
+     O conteúdo fica visível por padrão. Só elementos fora da primeira
+     tela recebem o reveal, depois que o observador já estiver pronto.
      =============================================================== */
   function iniciarAnimacoes() {
     var raiz = document.documentElement;
@@ -756,53 +716,41 @@
       return;
     }
 
-    /* avisa a rede de segurança do <head> que as animações assumiram,
-       pra ela não remover o .anim (o reveal é feito por .is-vis) */
-    window.__animAtiva = true;
-
-    function revelar(el) { el.classList.add('is-vis'); }
-    function revelarGrupo(grupo) {
-      Array.prototype.forEach.call(grupo.children, revelar);
+    function revelar(el) {
+      if (el.hasAttribute('data-anim-grupo')) {
+        Array.prototype.forEach.call(el.children, function (filho) { filho.classList.add('is-vis'); });
+      } else {
+        el.classList.add('is-vis');
+      }
     }
 
-    /* prepara a cascata: cada filho de um grupo ganha um atraso crescente */
-    var grupos = document.querySelectorAll('[data-anim-grupo]');
-    grupos.forEach(function (grupo) {
-      Array.prototype.forEach.call(grupo.children, function (filho, i) {
-        filho.style.transitionDelay = (i * 0.1).toFixed(2) + 's';
-      });
+    var alvos = Array.prototype.slice.call(document.querySelectorAll('[data-anim]'));
+    document.querySelectorAll('[data-anim-grupo]').forEach(function (grupo) {
+      /* O carrossel revela também os cards fora da tela na horizontal. */
+      if (grupo.hasAttribute('data-carousel-track')) alvos.push(grupo);
+      else Array.prototype.push.apply(alvos, grupo.children);
     });
 
     var io = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        /* no grupo, revela todos os filhos juntos (em cascata); isso evita
-           que cards deslocados na horizontal, como os do carrossel, fiquem
-           presos invisíveis */
-        if (e.target.hasAttribute('data-anim-grupo')) {
-          revelarGrupo(e.target);
-        } else {
-          revelar(e.target);
-        }
+        revelar(e.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+    }, { rootMargin: '0px 0px 120px 0px', threshold: 0 });
 
-    document.querySelectorAll('[data-anim]').forEach(function (el) { io.observe(el); });
-    grupos.forEach(function (grupo) { io.observe(grupo); });
-
-    /* rede de segurança: se algo não for revelado a tempo, mostra tudo em 3s */
-    setTimeout(function () {
-      document.querySelectorAll('[data-anim]').forEach(revelar);
-      grupos.forEach(revelarGrupo);
-    }, 3000);
+    alvos.forEach(function (el) {
+      if (el.getBoundingClientRect().top <= window.innerHeight + 120) revelar(el);
+      else io.observe(el);
+    });
+    raiz.classList.add('anim');
   }
 
   /* ===============================================================
      BOOT
      =============================================================== */
   function iniciar() {
-    iniciarLenis();
+    iniciarAnimacoes();
     iniciarAncoras();
     iniciarFaixas();
     iniciarCarrossel();
@@ -811,7 +759,6 @@
     iniciarFormPop();
     iniciarRegrasForm();
     iniciarFaq();
-    iniciarAnimacoes();
   }
 
   if (document.readyState === 'loading') {

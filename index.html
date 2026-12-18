@@ -21,14 +21,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Gelasio:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- abre a conexão cedo com a CDN do Lenis (smooth scroll) -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-
   <!-- preload da imagem do hero (elemento LCP): pinta cedo em cada viewport -->
   <link rel="preload" as="image" href="Assets/images/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
   <link rel="preload" as="image" href="Assets/images/img-fundo-bblauth.webp" media="(min-width: 769px)" fetchpriority="high">
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- Interações locais iniciam antes dos scripts opcionais de analytics. -->
+  <script defer src="script.js"></script>
 
   <!-- Código de Analytics da Vercel para HTML Puro -->
   <script>
@@ -45,19 +45,6 @@
     })(window, document, "clarity", "script", "yje8jjxrn0");
   </script>
 
-  <script>
-    /* Marca que as animações vão rodar, pra o CSS já esconder os elementos
-       animados e evitar o "pisca". O script.js remove essa classe se o GSAP
-       não carregar — assim o conteúdo nunca fica preso invisível. */
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('anim');
-      /* rede de segurança: se o script.js não assumir em 4s (CDN fora do ar,
-         erro de rede), libera tudo pra página nunca ficar em branco */
-      setTimeout(function () {
-        if (!window.__animAtiva) document.documentElement.classList.remove('anim');
-      }, 4000);
-    }
-  </script>
 </head>
 
 <body>
@@ -320,54 +307,75 @@
 
         <div class="entregas" data-anim-grupo>
 
-          <article class="entrega">
+          <article class="entrega entrega--metodo">
             <div class="entrega__media">
-              <img src="Assets/images/pratica-encontros.webp" alt="Encontro semanal ao vivo da mentoria" loading="lazy">
+              <img src="Assets/images/pratica-metodologia-2k.webp"
+                srcset="Assets/images/pratica-metodologia-640.webp 640w, Assets/images/pratica-metodologia-960.webp 960w, Assets/images/pratica-metodologia-2k.webp 2048w"
+                sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1180px) 56vw, 480px"
+                width="2048" height="1536"
+                alt="Tablet com os cinco ciclos da metodologia, acompanhado de um planner bordô e um modelo anatômico abdominal" loading="lazy" decoding="async">
             </div>
             <div class="entrega__body">
-              <h3 class="entrega__titulo">Encontros semanais ao vivo</h3>
+              <h3 class="entrega__titulo">Acesso completo aos 5 ciclos da Metodologia Abdômen Lucrativo</h3>
               <div class="entrega__txt">
-                <p>O coração da mentoria acontece aqui. <strong>Encontros semanais ao vivo com a Bruna e convidados</strong>, com aulas, orientações, exercícios, hot seats e aplicação prática na sua realidade.</p>
-                <p>Além disso, <strong>uma vez por mês, teremos um encontro dedicado ao estudo de casos clínicos e conteúdo técnico,</strong> para aprofundar a avaliação e a condução dos casos de Reabilitação Abdominal.</p>
+                <p>Uma jornada de <strong>desenvolvimento clínico e empresarial</strong>, com aulas disponíveis desde o primeiro dia para você aprender e aplicar no seu ritmo.</p>
               </div>
             </div>
           </article>
 
-          <article class="entrega">
-            <div class="entrega__media">
-              <img src="Assets/images/pratica-escola.webp" alt="Bruna Blauth demonstrando anatomia abdominal" loading="lazy">
-            </div>
+          <article class="entrega entrega--diagnostico">
             <div class="entrega__body">
-              <h3 class="entrega__titulo">Escola do Abdômen</h3>
+              <img class="entrega__icon" src="Assets/icons/icon-gestao.svg" alt="" aria-hidden="true" loading="lazy">
+              <h3 class="entrega__titulo">Diagnóstico de Desenvolvimento Empresarial</h3>
               <div class="entrega__txt">
-                <p>Tenha acesso ao conhecimento e às ferramentas necessárias para <strong>avaliar, decidir e conduzir cada caso de Reabilitação Abdominal com segurança,</strong> seguindo um caminho clínico estruturado — do primeiro atendimento à evolução da paciente.</p>
-                <p>E, para colocar esse conhecimento em prática, conte com uma <strong>videoteca completa de exercícios utilizados pela Bruna em seus protocolos,</strong> para consultar e aplicar na sua rotina clínica.</p>
+                <p>Identifique seu momento profissional, reconheça seus principais desafios clínicos e empresariais e descubra <strong>quais são os próximos passos para evoluir durante a mentoria.</strong></p>
               </div>
             </div>
           </article>
 
-          <article class="entrega entrega--invertida">
+          <article class="entrega entrega--gravacoes">
+            <div class="entrega__media">
+              <img src="Assets/images/pratica-encontros.webp" alt="Bruna Blauth em uma videochamada da mentoria" loading="lazy">
+            </div>
             <div class="entrega__body">
-              <h3 class="entrega__titulo">Bruna IA + Bruna Copy</h3>
+              <h3 class="entrega__titulo">Acesso às Gravações dos Encontros Quinzenais</h3>
               <div class="entrega__txt">
-                <p><strong>Bruna IA,</strong> agente de inteligência artificial especializado em Reabilitação Abdominal, criado para auxiliar você na gestão e nas demandas do dia a dia.</p>
-                <p>E a <strong>Bruna Copy</strong>, uma agente treinada pela Bruna para ajudar na criação de conteúdos e comunicação do seu negócio.</p>
+                <p>Possibilidade de <strong>assistir e revisitar as orientações da Bruna</strong> conforme sua disponibilidade e necessidade.</p>
               </div>
             </div>
+          </article>
+
+          <article class="entrega entrega--dossie">
+            <div class="entrega__body">
+              <svg class="entrega__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 4H8a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V11L19 4Z"/>
+                <path d="M19 4v7h7M11 16h10M11 21h7"/>
+              </svg>
+              <h3 class="entrega__titulo">Dossiê Abdômen Lucrativo</h3>
+              <div class="entrega__txt">
+                <p>Documento individual de desenvolvimento profissional, no qual você registra seus aprendizados, decisões e construções ao longo dos cinco ciclos da metodologia, <strong>acompanhando sua evolução clínica e empresarial.</strong></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="entrega entrega--ia">
             <div class="entrega__media">
               <img src="Assets/images/pratica-ia.webp" alt="Inteligência artificial aplicada à rotina clínica" loading="lazy">
             </div>
-          </article>
-
-          <article class="entrega entrega--invertida">
             <div class="entrega__body">
-              <h3 class="entrega__titulo">Scripts, checklists, planilhas e dossiês</h3>
+              <h3 class="entrega__titulo">Bruna IA</h3>
               <div class="entrega__txt">
-                <p><strong>Materiais práticos para facilitar sua rotina</strong> e ajudar você a mapear seu negócio, organizar seus processos e desenvolver sua própria metodologia de atuação.</p>
+                <p>Assistente de inteligência artificial desenvolvida a partir dos conhecimentos e da metodologia de Bruna Blauth, para <strong>auxiliar na aplicação dos conteúdos e otimizar a rotina clínica e empresarial das mentoradas.</strong></p>
               </div>
             </div>
+          </article>
+
+          <article class="entrega entrega--aulas">
             <div class="entrega__media">
-              <img src="Assets/images/pratica-scripts.webp" alt="Materiais e planilhas de apoio da mentoria" loading="lazy">
+              <img src="Assets/images/pratica-escola.webp" alt="Bruna Blauth demonstrando os fundamentos da anatomia abdominal" loading="lazy">
+            </div>
+            <div class="entrega__body">
+              <h3 class="entrega__titulo">Aulas Preparatórias para a Mentoria e Fundamentos Clínicos da Reabilitação Abdominal</h3>
             </div>
           </article>
 
@@ -381,32 +389,14 @@
         <div class="bonus" data-anim-grupo>
           <article class="bonus__card">
             <img class="bonus__icon" src="Assets/icons/icon-bonus05.svg" alt="" aria-hidden="true" loading="lazy">
-            <h3 class="bonus__titulo">Grupo exclusivo no WhatsApp:</h3>
-            <p class="bonus__txt"><strong>Suporte e direcionamento constante,</strong> pra você nunca ficar travada sozinha entre um encontro e outro.</p>
-          </article>
-
-          <article class="bonus__card">
-            <img class="bonus__icon" src="Assets/icons/icon-bonus04.svg" alt="" aria-hidden="true" loading="lazy">
-            <h3 class="bonus__titulo">Exercícios inteligentes no Pilates:</h3>
-            <p class="bonus__txt"><strong>Integração prática</strong> com atendimentos que você já faz hoje.</p>
+            <h3 class="bonus__titulo">Grupo VIP de Acompanhamento no WhatsApp:</h3>
+            <p class="bonus__txt">Espaço exclusivo para esclarecimento de dúvidas, compartilhamento de experiências e troca entre mentoradas, com <strong>suporte direto da Bruna de segunda a sexta-feira, em horário comercial.</strong></p>
           </article>
 
           <article class="bonus__card">
             <img class="bonus__icon" src="Assets/icons/icon-bonus03.svg" alt="" aria-hidden="true" loading="lazy">
-            <h3 class="bonus__titulo">Videoteca de Exercícios:</h3>
-            <p class="bonus__txt"><strong>Uma biblioteca de exercícios para você consultar quando precisar</strong> e integrar, de forma prática, aos atendimentos que você já realiza hoje.</p>
-          </article>
-
-          <article class="bonus__card">
-            <img class="bonus__icon" src="Assets/icons/icon-bonus02.svg" alt="" aria-hidden="true" loading="lazy">
-            <h3 class="bonus__titulo">Aula bônus — Flame | Estratégias que Giram Caixa:</h3>
-            <p class="bonus__txt"><strong>Estratégias práticas para transformar seu conhecimento</strong> e seus atendimentos em mais oportunidades de faturamento e ajudar você <strong>a faturar seus primeiros <R1>R$</R1>10 mil em 30 dias</strong></p>
-          </article>
-
-          <article class="bonus__card">
-            <img class="bonus__icon" src="Assets/icons/icon-bonus01.svg" alt="" aria-hidden="true" loading="lazy">
-            <h3 class="bonus__titulo">Aula bônus — Manual da Persuasão:</h3>
-            <p class="bonus__txt">Técnicas para se <strong>comunicar melhor, conduzir conversas e apresentar seu trabalho</strong> de forma mais persuasiva, sem precisar forçar uma venda.</p>
+            <h3 class="bonus__titulo">Encontros Quinzenais de Mentoria Online e Ao Vivo com Bruna Blauth:</h3>
+            <p class="bonus__txt">Encontros destinados ao esclarecimento de dúvidas, <strong>direcionamento clínico e empresarial</strong> e troca de experiências entre as mentoradas.</p>
           </article>
         </div>
 
@@ -591,7 +581,7 @@
   <!-- ====================================================================
        POP UP DO FORMULÁRIO — aberto pelos botões CTA (data-abrir-form)
        ==================================================================== -->
-  <dialog class="form-pop" id="form-pop" aria-labelledby="form-pop-titulo" data-lenis-prevent>
+  <dialog class="form-pop" id="form-pop" aria-labelledby="form-pop-titulo">
     <div class="form-pop__card" tabindex="-1" autofocus>
       <button class="form-pop__fechar" type="button" aria-label="Fechar formulário">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -651,10 +641,6 @@
     </div>
   </dialog>
 
-  <!-- Lenis: smooth scroll opcional. As animações de entrada rodam com
-       IntersectionObserver nativo (script.js), sem depender de CDN. -->
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-  <script defer src="script.js"></script>
 </body>
 
 </html>
