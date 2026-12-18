@@ -1020,7 +1020,6 @@ b {
 
 .entrega--dossie {
   grid-area: dossie;
-  background: linear-gradient(145deg, #540e26, #260b15);
 }
 
 .entrega--dossie .entrega__txt {
@@ -1102,7 +1101,7 @@ b {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: 320px;
+  width: 500px;
   min-height: 291px;
   padding: 30px;
   border-radius: 6px;
