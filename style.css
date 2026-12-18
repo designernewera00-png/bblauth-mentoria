@@ -563,11 +563,17 @@ b {
 .s3__escudo {
   position: absolute;
   top: -50.51px;
-  left: 35%;
-  transform: translateX(-50%);
+  /* Centraliza o CORPO do escudo sobre o título em QUALQUER largura.
+     Dentro do arquivo o corpo está a 64,88% da largura (desviado do centro),
+     então left:-14.88% leva o corpo exatamente ao centro da coluna — e, por
+     ser porcentagem, acompanha o encolhimento no mobile.
+     Sem transform: o reveal (data-anim="fade") seta transform:none e
+     quebraria um translateX. height:auto mantém a proporção, pra o eixo
+     horizontal não mudar quando a imagem encolhe (object-fit faria isso). */
+  left: -14.88%;
+  transform: none;
   width: 450px;
-  height: 550px;
-  object-fit: contain;
+  height: auto;
   filter: drop-shadow(-5px 7px 20px rgba(0, 0, 0, 0.25))
     drop-shadow(-21px 30px 37px rgba(0, 0, 0, 0.16));
 }
@@ -2032,7 +2038,7 @@ b {
 /* transição suave do reveal */
 [data-anim],
 [data-anim-grupo] > * {
-  transition: opacity 0.24s ease-out, transform 0.24s ease-out;
+  transition: opacity 1s ease-out, transform 1s ease-out;
 }
 
 /* revelado pelo IntersectionObserver */
@@ -2345,10 +2351,10 @@ b {
   .s3__escudo {
     position: absolute;
     top: -20.51px;
-    left: 35%;
-    transform: translateX(-50%);
+    left: -14.88%;
+    transform: none;
     width: 450px;
-    height: 550px;
+    height: auto;
   }
 
   .s3__titulo {
